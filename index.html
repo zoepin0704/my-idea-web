@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PM 灵感仪表盘</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="status-header">
+    <span class="status-label">已收集灵感</span>
+    <span class="status-count" id="inspoCount">0</span>
+    <span class="status-unit">条</span>
+  </header>
+
+  <div class="container">
+    <!-- 搬运数据小实验：输入框 + 标题 -->
+    <input type="text" id="testInput" placeholder="在这里打字试试" class="test-input">
+    <h2 id="testTitle">等待输入...</h2>
+
+    <h1>PM 灵感仪表盘</h1>
+
+    <form class="form" id="inspoForm">
+      <label for="content">灵感内容</label>
+      <textarea id="content" rows="3" placeholder="记录你的灵感想法..." required></textarea>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="category">分类</label>
+          <select id="category">
+            <option value="需求">需求</option>
+            <option value="吐槽">吐槽</option>
+            <option value="竞品分析">竞品分析</option>
+            <option value="脑洞">脑洞</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-save">保存</button>
+      </div>
+
+      <div class="json-preview" id="jsonPreview"></div>
+    </form>
+
+    <div class="filter-tabs" id="filterTabs">
+      <button type="button" class="filter-tab active" data-filter="全部">全部</button>
+      <button type="button" class="filter-tab" data-filter="需求">需求</button>
+      <button type="button" class="filter-tab" data-filter="吐槽">吐槽</button>
+      <button type="button" class="filter-tab" data-filter="竞品分析">竞品分析</button>
+      <button type="button" class="filter-tab" data-filter="脑洞">脑洞</button>
+    </div>
+    <div class="section-header">
+      <span class="section-title">我的灵感</span>
+      <div class="section-actions">
+        <button type="button" class="btn-export" id="btnExport">导出为 JSON 文件</button>
+        <button type="button" class="btn-clear" id="btnClear">清空所有灵感</button>
+      </div>
+    </div>
+    <div class="cards" id="cardsList"></div>
+
+    <div class="quote-section">
+      <div class="section-title">今日金句 · 心情指数</div>
+      <div class="quote-block" id="quoteBlock">
+        <h2 class="quote-title" id="quoteTitle"></h2>
+        <p class="quote-origin" id="quoteOrigin"></p>
+        <p class="quote-luck" id="quoteLuck"></p>
+      </div>
+      <button class="btn-quote" id="btnQuote">获取今日随机金句</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal">
+      <p class="modal-text">确定要清空所有灵感吗？此操作不可恢复。</p>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn modal-btn-cancel" id="modalCancel">取消</button>
+        <button type="button" class="modal-btn modal-btn-confirm" id="modalConfirm">确认清空</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
